@@ -1,0 +1,325 @@
+/* =========================================
+   MUSIC EVENTS - Hoja de estilos
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ---------- Variables ---------- */
+:root {
+    --rosa: #ff4081;
+    --morado: #7c4dff;
+    --fondo: #0f0f14;
+    --fondo-alterno: #16161f;
+    --tarjeta: #1f1f2b;
+    --borde: rgba(255, 255, 255, 0.08);
+    --texto: #ffffff;
+    --texto-suave: #b8b8c7;
+    --degradado: linear-gradient(135deg, var(--rosa), var(--morado));
+    --radio: 18px;
+    --sombra: 0 15px 35px rgba(0, 0, 0, 0.4);
+    --transicion: 0.3s ease;
+}
+
+/* ---------- Base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: var(--fondo); /* Color de fondo */
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+p {
+    color: var(--texto-suave);
+}
+
+::selection {
+    background: var(--rosa);
+    color: var(--texto);
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    text-align: center;
+    padding: 40px 20px 30px;
+    background:
+        radial-gradient(circle at 20% 0%, rgba(255, 64, 129, 0.25), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(124, 77, 255, 0.25), transparent 55%),
+        var(--fondo-alterno);
+}
+
+.encabezado h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--rosa);
+}
+
+.encabezado p {
+    font-style: italic; /* Estilo de fuente */
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* ---------- Menú de navegación ---------- */
+.menu {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px;
+    background: rgba(22, 22, 31, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borde);
+}
+
+.menu a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 30px;
+    transition: background var(--transicion), transform var(--transicion);
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    background: var(--degradado);
+    transform: translateY(-2px);
+}
+
+/* ---------- Secciones ---------- */
+.seccion {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.seccion-alterna {
+    background: var(--fondo-alterno);
+}
+
+.seccion h2 {
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    font-weight: 700;
+    color: var(--rosa);
+    margin-bottom: 15px;
+}
+
+/* Línea decorativa bajo los títulos */
+.seccion h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 4px;
+    background: var(--degradado);
+}
+
+.seccion > p {
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.imagen-principal,
+.imagen-secundaria {
+    width: 100%;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: var(--radio);
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-block;
+    padding: 14px 35px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto);
+    text-decoration: none;
+    background: var(--degradado);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 64, 129, 0.35);
+    transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.boton:hover,
+.boton:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(255, 64, 129, 0.5);
+}
+
+/* ---------- Tarjetas ---------- */
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 22px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    transition: transform var(--transicion), border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    border-color: var(--rosa);
+    box-shadow: var(--sombra);
+}
+
+.tarjeta h3 {
+    font-size: 1.15rem;
+    color: var(--rosa);
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    font-size: 0.95rem;
+}
+
+/* ---------- Formularios ---------- */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    max-width: 430px;
+    margin: 30px auto 0;
+    padding: 35px 30px;
+    text-align: left;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--rosa);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.formulario label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.formulario input,
+.formulario textarea {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--texto);
+    background: var(--fondo);
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.formulario textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.formulario input::placeholder,
+.formulario textarea::placeholder {
+    color: #77778a;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 4px rgba(255, 64, 129, 0.2);
+}
+
+.formulario .boton {
+    margin-top: 5px;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    /* Relleno lado por lado */
+    padding-top: 40px;
+    padding-right: 20px;
+    padding-bottom: 30px;
+    padding-left: 20px;
+    text-align: center;
+    background: var(--fondo-alterno);
+    border-top: 3px solid var(--rosa);
+}
+
+.pie h3 {
+    color: var(--rosa);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.pie p {
+    font-size: 0.9rem;
+}
+
+/* ---------- Barra de navegación vertical ---------- */
+.menu-vertical {
+    display: flex;
+    flex-direction: column;
+    max-width: 240px;
+    margin: 25px auto;
+    padding: 10px 10px 10px 10px; /* arriba, derecha, abajo, izquierda */
+    background-color: var(--tarjeta);
+    border-radius: var(--radio);
+}
+
+.menu-vertical a {
+    display: block;
+    padding: 10px;
+    color: var(--texto);
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background-color var(--transicion);
+}
+
+.menu-vertical a:hover,
+.menu-vertical a:focus-visible {
+    background-color: var(--rosa);
+}
+
+/* ---------- Accesibilidad: reducir animaciones ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
