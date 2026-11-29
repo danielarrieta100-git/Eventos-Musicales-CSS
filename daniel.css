@@ -1,0 +1,107 @@
+/* Estilos de Daniel: Inicio, Productos y Contactanos */
+
+/* ---------- Inicio (portada) ---------- */
+/* Selector de ID + imagen de fondo */
+#inicio {
+    background-color: var(--fondo);
+    background-image:
+        linear-gradient(rgba(15, 15, 20, 0.75), rgba(15, 15, 20, 0.95)),
+        url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3');
+    background-repeat: no-repeat; /* La imagen no se repite */
+    background-position: center;
+    background-size: cover;
+}
+
+.portada h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    color: var(--rosa);
+}
+
+/* Texto con degradado en navegadores compatibles */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .portada h1 {
+        background: var(--degradado);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+.portada h2 {
+    color: var(--texto);
+    font-weight: 500;
+}
+
+.portada h2::after {
+    display: none;
+}
+
+.portada > p {
+    font-size: 1.1rem;
+    margin-bottom: 35px;
+}
+
+.imagen-principal {
+    max-width: 900px;
+    height: 420px;
+}
+
+.portada .boton {
+    margin-top: 40px;
+}
+
+/* ---------- Productos ---------- */
+.tarjeta-producto {
+    padding: 0 0 25px;
+    overflow: hidden;
+}
+
+.tarjeta-producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 18px;
+    transition: transform 0.5s ease;
+}
+
+.tarjeta-producto:hover img {
+    transform: scale(1.08);
+}
+
+/* La imagen queda por debajo del texto al ampliarse */
+.tarjeta-producto h3,
+.tarjeta-producto p {
+    position: relative;
+    padding: 0 18px;
+}
+
+.caja-contacto {
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+/* ---------- Información de contacto ---------- */
+.info-contacto {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 900px;
+    margin: 45px auto 0;
+}
+
+.info-contacto h3 {
+    width: 100%;
+    color: var(--rosa);
+}
+
+.info-contacto p {
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 50px;
+}
