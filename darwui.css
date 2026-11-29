@@ -1,0 +1,47 @@
+/* Estilos de Darwui: Sobre Nosotros, Inicio de sesion y Sitios */
+
+.imagen-secundaria {
+    max-width: 750px;
+    height: 320px;
+    margin-top: 25px;
+    margin-bottom: 35px;
+}
+
+/* ---------- Sobre nosotros ---------- */
+.subtitulo {
+    font-size: 1.4rem;
+    color: var(--rosa);
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.contenedor-tres {
+    margin-top: 45px;
+    max-width: 960px;
+}
+
+/* Enlaces "Visitar sitio" alineados al fondo */
+.enlace {
+    margin-top: auto;
+    padding: 8px 24px;
+    color: var(--rosa);
+    font-weight: 500;
+    text-decoration: none;
+    border: 2px solid var(--rosa);
+    border-radius: 30px;
+    transition: background var(--transicion), color var(--transicion);
+}
+
+.tarjeta-sitio p {
+    margin-bottom: 20px;
+}
+
+.enlace:hover,
+.enlace:focus-visible {
+    background: var(--rosa);
+    color: var(--texto);
+}
